@@ -1,0 +1,18 @@
+FROM docker.io/archlinux:latest
+
+LABEL description="A LaTeX Environment Based on Arch Linux and TeX Live"
+
+# Dependencies
+RUN pacman-key --init && \
+    pacman-key --populate archlinux && \
+    pacman -Syu --noconfirm && \
+    pacman -S --noconfirm \
+        texlive-basic \
+        texlive-bibtexextra \
+        texlive-bin \
+        texlive-latex \
+        texlive-latexextra \
+        texlive-latexrecommended \
+        texlive-mathscience \
+        ghostscript && \
+    pacman -Scc --noconfirm

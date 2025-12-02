@@ -1,0 +1,78 @@
+{
+    "latex-workshop.latex.tools": [
+        {
+            "name": "pdflatex",
+            "command": "podman",
+            "args": [
+                "run",
+                "--rm",
+                "-v",
+                "%DIR%:/work:Z",
+                "-w",
+                "/work",
+                "arch-latex:1.0",
+                "pdflatex",
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-output-directory=build",
+                "%DOCFILE_EXT%"
+            ]
+        },
+        {
+            "name": "bibtex",
+            "command": "podman",
+            "args": [
+                "run",
+                "--rm",
+                "-v",
+                "%DIR%:/work:Z",
+                "-w",
+                "/work",
+                "arch-latex:1.0",
+                "bibtex",
+                "build/%DOCFILE%"
+            ]
+        },
+        {
+            "name": "copy-pdf",
+            "command": "cp",
+            "args": [
+                "build/%DOCFILE%.pdf",
+                "%DOCFILE%.pdf"
+            ]
+        }
+    ],
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "pdfLaTeX + BibTex + pdfLaTeX x2 + Copy Pdf",
+            "tools": [
+                "pdflatex",
+                "bibtex",
+                "pdflatex",
+                "pdflatex",
+                "copy-pdf"
+            ]
+        }
+    ],
+    "latex-workshop.view.pdf.viewer": "tab",
+    "latex-workshop.latex.recipe.default": "first",
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.bibtex-fields.sort.enabled": true,
+    "latex-workshop.latex.clean.fileTypes": [
+        "*.aux",
+        "*.bbl",
+        "*.bcf",
+        "*.blg",
+        "*.log",
+        "*.toc",
+        "*.out",
+        "*.lof",
+        "*.lot",
+    ],
+    "latex-workshop.formatting.latex": "tex-fmt",
+    "latex-workshop.formatting.tex-fmt.args": [
+        "--config",
+        "tex-fmt.toml"
+    ]
+}
