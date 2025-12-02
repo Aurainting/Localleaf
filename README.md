@@ -20,15 +20,12 @@ Localleaf is a local alternative to [Overleaf](https://www.overleaf.com), design
 
 ## Installation & Setup
 
-1. Build the LaTeX environment
-    Run the following script to compile the containerized LaTeX environment:
+1. Build the LaTeX environment. Run the following script to compile the containerized LaTeX environment:
     ```bash
     bash scripts/build.sh
     ```
-2. Open the project in VS Code
-    Install the LaTeX Workshop extension to enable LaTeX editing and compilation features.
-3. Optional: Format LaTeX code
-    If you need to format your LaTeX files, [tex-fmt](https://github.com/WGUNDERWOOD/tex-fmt) is recommended.
+2. Open the project in VS Code. Install the LaTeX Workshop extension to enable LaTeX editing and compilation features.
+3. Optional: Format LaTeX code. If you need to format your LaTeX files, [tex-fmt](https://github.com/WGUNDERWOOD/tex-fmt) is recommended.
 
 ## Usage
 - Use VS Code to edit LaTeX files as usual.
