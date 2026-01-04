@@ -1,118 +1,184 @@
-\documentclass{article}
+\documentclass[UTF8,zihao=-4]{ctexart}
 
-% Language setting
-% Replace `english' with e.g. `spanish' to change the document language
-\usepackage[english]{babel}
+% 页面大小和边距
+\usepackage[
+  letterpaper,
+  top=2cm,
+  bottom=2cm,
+  left=3cm,
+  right=3cm,
+  marginparwidth=1.75cm
+]{geometry}
 
-% Set page size and margins
-% Replace `letterpaper' with `a4paper' for UK/EU standard size
-\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
-
-% Useful packages
+% 常用宏包
 \usepackage{amsmath}
+\usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage[backend=biber,bibstyle=gb7714-2015,citestyle=gb7714-2015,gbnamefmt=lowercase]{biblatex}
 
-\title{Your Paper}
-\author{You}
+\addbibresource[location=local]{sample.bib}
+
+% 正文
+\title{你的论文标题}
+\author{你的名字}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-  Your abstract.
+  这里是你的摘要。
 \end{abstract}
 
-\section{Introduction}
+\section{引言}
 
-Your introduction goes here! Simply start writing your document and use the Recompile button to view the updated PDF preview. Examples of commonly used commands and features are listed below, to help you get started.
+你的引言从这里开始！只需直接撰写文档内容，然后点击重新编译按钮即可在右侧查看更新后的 PDF 预览。
 
-Once you're familiar with the editor, you can find various project settings in the Overleaf menu, accessed via the button in the very top left of the editor. To view tutorials, user guides, and further documentation, please visit our \href{https://www.overleaf.com/learn}{help library}, or head to our plans page to \href{https://www.overleaf.com/user/subscription/plans}{choose your plan}.
+当你熟悉编辑器之后，可以通过编辑器左上角的 Overleaf 菜单访问各种项目设置。
+如果你想查看教程、用户指南或进一步的文档，请访问我们的
+\href{https://www.overleaf.com/learn}{帮助文库}，或者前往
+\href{https://www.overleaf.com/user/subscription/plans}{套餐页面}选择适合你的方案。
 
-\section{Some examples to get started}
+\section{一些入门示例}
 
-\subsection{How to create Sections and Subsections}
+\subsection{如何创建章节和小节}
 
-Simply use the section and subsection commands, as in this example document! With Overleaf, all the formatting and numbering is handled automatically according to the template you've chosen. If you're using the Visual Editor, you can also create new section and subsections via the buttons in the editor toolbar.
+只需像本示例文档一样使用 \verb|\section| 和 \verb|\subsection| 命令即可！
+在 Overleaf 中，所有格式和编号都会根据你选择的模板自动完成。
 
-\subsection{How to include Figures}
+如果你使用的是可视化编辑器（Visual Editor），也可以通过编辑器工具栏中的按钮来创建新的章节和小节。
 
-First you have to upload the image file from your computer using the upload link in the file-tree menu. Then use the includegraphics command to include it in your document. Use the figure environment and the caption command to add a number and a caption to your figure. See the code for Figure \ref{fig:frog} in this section for an example.
+\subsection{如何插入图片}
 
-Note that your figure will automatically be placed in the most appropriate place for it, given the surrounding text and taking into account other figures or tables that may be close by. You can find out more about adding images to your documents in this help article on \href{https://www.overleaf.com/learn/how-to/Including_images_on_Overleaf}{including images on Overleaf}.
+首先，通过文件树菜单中的上传按钮，将图片文件从你的电脑上传到项目中。
+
+然后使用 \verb|\includegraphics| 命令将图片插入文档中。
+
+使用 \verb|figure| 环境和 \verb|\caption| 命令可以为图片添加编号和标题。
+本节中的图 \ref{fig:frog} 给出了一个示例。
+
+需要注意的是，LaTeX 会根据上下文自动将图片放置在最合适的位置，同时会考虑附近是否已有其他图片或表格。
+有关在 Overleaf 中插入图片的更多信息，请参阅这篇帮助文章：
+\href{https://www.overleaf.com/learn/how-to/Including_images_on_Overleaf}{在 Overleaf 中插入图片}。
 
 \begin{figure}
   \centering
   \includegraphics[width=0.25\linewidth]{frog.jpg}
-  \caption{\label{fig:frog}This frog was uploaded via the file-tree menu.}
+  \caption{\label{fig:frog}这只青蛙是通过文件树菜单上传的。}
 \end{figure}
 
-\subsection{How to add Tables}
+\subsection{如何添加表格}
 
-Use the table and tabular environments for basic tables --- see Table~\ref{tab:widgets}, for example. For more information, please see this help article on \href{https://www.overleaf.com/learn/latex/tables}{tables}.
+使用 \verb|table| 和 \verb|tabular| 环境可以创建基本表格 —— 例如表 \ref{tab:widgets}。
+更多信息请参阅这篇帮助文章：
+\href{https://www.overleaf.com/learn/latex/tables}{LaTeX 表格}。
 
 \begin{table}
   \centering
-  \begin{tabular}{l|r}
-    Item & Quantity \\\hline
-    Widgets & 42 \\
-    Gadgets & 13
+  \caption{\label{tab:widgets}一个示例表格。}
+  \begin{tabular}{lr}
+    \toprule
+    项目 & 数量 \\
+    \midrule
+    零件（Widgets） & 42 \\
+    装置（Gadgets） & 13 \\
+    \bottomrule
   \end{tabular}
-  \caption{\label{tab:widgets}An example table.}
 \end{table}
 
-\subsection{How to add Comments and Track Changes}
+\subsection{如何添加评论和使用修订模式}
 
-Comments can be added to your project by highlighting some text and clicking ``Add comment'' in the top right of the editor pane. To view existing comments, click on the Review menu in the toolbar above. To reply to a comment, click on the Reply button in the lower right corner of the comment. You can close the Review pane by clicking its name on the toolbar when you're done reviewing for the time being.
+你可以通过选中文本并点击编辑器右上角的“添加评论”来为项目添加评论。
+要查看已有评论，请点击上方工具栏中的“审阅（Review）”菜单。
 
-Track changes are available on all our \href{https://www.overleaf.com/user/subscription/plans}{premium plans}, and can be toggled on or off using the option at the top of the Review pane. Track changes allow you to keep track of every change made to the document, along with the person making the change.
+要回复评论，请点击评论右下角的“回复”按钮。
+当你暂时不需要查看评论时，可以再次点击工具栏中的“审阅”按钮来关闭审阅面板。
 
-\subsection{How to add Lists}
+修订模式（Track Changes）适用于所有
+\href{https://www.overleaf.com/user/subscription/plans}{高级套餐}，
+可以在审阅面板顶部开启或关闭。
+修订模式可以记录文档中的每一次修改以及对应的修改者。
 
-You can make lists with automatic numbering \dots
+\subsection{如何添加列表}
+
+你可以创建自动编号的列表，例如：
 
 \begin{enumerate}
-  \item Like this,
-  \item and like this.
+  \item 像这样，
+  \item 或者这样。
 \end{enumerate}
-\dots or bullet points \dots
+
+也可以创建项目符号列表：
+
 \begin{itemize}
-  \item Like this,
-  \item and like this.
+  \item 像这样，
+  \item 或者这样。
 \end{itemize}
 
-\subsection{How to write Mathematics}
+\subsection{如何书写数学公式}
 
-\LaTeX{} is great at typesetting mathematics. Let $X_1, X_2, \ldots, X_n$ be a sequence of independent and identically distributed random variables with $\text{E}[X_i] = \mu$ and $\text{Var}[X_i] = \sigma^2 < \infty$, and let
-\[S_n = \frac{X_1 + X_2 + \cdots + X_n}{n}
-= \frac{1}{n}\sum_{i}^{n} X_i\]
-denote their mean. Then as $n$ approaches infinity, the random variables $\sqrt{n}(S_n - \mu)$ converge in distribution to a normal $\mathcal{N}(0, \sigma^2)$.
+\LaTeX{} 在数学排版方面非常强大。
+设 $X_1, X_2, \ldots, X_n$ 是一列相互独立且同分布的随机变量，
+其期望为 $\text{E}[X_i] = \mu$，方差为 $\text{Var}[X_i] = \sigma^2 < \infty$，
+并定义
+\[
+  S_n = \frac{X_1 + X_2 + \cdots + X_n}{n}
+  = \frac{1}{n}\sum_{i}^{n} X_i
+\]
+表示它们的样本均值。
 
-\subsection{How to change the margins and paper size}
+当 $n$ 趋近于无穷大时，随机变量
+$\sqrt{n}(S_n - \mu)$ 在分布上收敛到正态分布
+$\mathcal{N}(0, \sigma^2)$。
 
-Usually the template you're using will have the page margins and paper size set correctly for that use-case. For example, if you're using a journal article template provided by the journal publisher, that template will be formatted according to their requirements. In these cases, it's best not to alter the margins directly.
+\subsection{如何修改页边距和纸张大小}
 
-If however you're using a more general template, such as this one, and would like to alter the margins, a common way to do so is via the geometry package. You can find the geometry package loaded in the preamble at the top of this example file, and if you'd like to learn more about how to adjust the settings, please visit this help article on \href{https://www.overleaf.com/learn/latex/page_size_and_margins}{page size and margins}.
+通常，你所使用的模板已经为特定用途正确设置了页边距和纸张大小。
+例如，期刊提供的论文模板通常已经按照其投稿要求进行了排版，
+在这种情况下，最好不要自行修改页边距。
 
-\subsection{How to change the document language and spell check settings}
+如果你使用的是像本示例这样的通用模板，并希望调整页边距，
 
-Overleaf supports many different languages, including multiple different languages within one document.
+一种常见的方法是使用 \verb|geometry| 宏包。
+你可以在导言区中找到该宏包的设置。
+有关详细用法，请参阅：
+\href{https://www.overleaf.com/learn/latex/page_size_and_margins}{页面大小与页边距}。
 
-To configure the document language, simply edit the option provided to the babel package in the preamble at the top of this example project. To learn more about the different options, please visit this help article on \href{https://www.overleaf.com/learn/latex/International_language_support}{international language support}.
+\subsection{如何更改文档语言和拼写检查设置}
 
-To change the spell check language, simply open the Overleaf menu at the top left of the editor window, scroll down to the spell check setting, and adjust accordingly.
+Overleaf 支持多种语言，甚至可以在同一文档中混合使用多种语言。
 
-\subsection{How to add Citations and a References List}
+要配置文档语言，只需在导言区中修改语言相关设置即可。
+有关更多选项，请参阅：
+\href{https://www.overleaf.com/learn/latex/International_language_support}{国际语言支持}。
 
-You can simply upload a \verb|.bib| file containing your BibTeX entries, created with a tool such as JabRef. You can then cite entries from it, like this: \cite{greenwade93}. Just remember to specify a bibliography style, as well as the filename of the \verb|.bib|. You can find a \href{https://www.overleaf.com/help/97-how-to-include-a-bibliography-using-bibtex}{video tutorial here} to learn more about BibTeX.
+要更改拼写检查语言，请打开编辑器左上角的 Overleaf 菜单，
+向下滚动并调整拼写检查设置。
 
-If you have an \href{https://www.overleaf.com/user/subscription/plans}{upgraded account}, you can also import your Mendeley or Zotero library directly as a \verb|.bib| file, via the upload menu in the file-tree.
+\subsection{如何添加引用和参考文献}
 
-\subsection{Good luck!}
+你可以上传一个包含 BibTeX 条目的 \verb|.bib| 文件（例如使用 JabRef 创建），
+然后像这样引用文献：\cite{greenwade93}。
 
-We hope you find Overleaf useful, and do take a look at our \href{https://www.overleaf.com/learn}{help library} for more tutorials and user guides! Please also let us know if you have any feedback using the \textbf{Contact us} link at the bottom of the Overleaf menu --- or use the contact form at \url{https://www.overleaf.com/contact}.
+别忘了指定参考文献样式，并在文档末尾指定 \verb|.bib| 文件名。
+你可以观看这个视频教程了解更多：
+\href{https://www.overleaf.com/help/97-how-to-include-a-bibliography-using-bibtex}{如何使用 BibTeX}。
 
-\bibliographystyle{alpha}
-\bibliography{sample}
+如果你拥有
+\href{https://www.overleaf.com/user/subscription/plans}{升级账户}，
+还可以通过上传菜单直接将 Mendeley 或 Zotero 文献库导入为 \verb|.bib| 文件。
+
+\subsection{祝你写作顺利！}
+
+希望你能觉得 Overleaf 好用！
+欢迎浏览我们的
+\href{https://www.overleaf.com/learn}{帮助文库}
+获取更多教程和用户指南。
+
+如果你在使用过程中有任何反馈，
+请通过 Overleaf 菜单底部的 \textbf{联系我们} 链接，
+或访问 \url{https://www.overleaf.com/contact} 与我们取得联系。
+
+\printbibliography[heading=bibliography,title=参考文献]
 
 \end{document}

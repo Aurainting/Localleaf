@@ -1,7 +1,7 @@
 {
     "latex-workshop.latex.tools": [
         {
-            "name": "pdflatex",
+            "name": "xelatex",
             "command": "podman",
             "args": [
                 "run",
@@ -11,7 +11,7 @@
                 "-w",
                 "/work",
                 "arch-latex:1.0",
-                "pdflatex",
+                "xelatex",
                 "-synctex=1",
                 "-interaction=nonstopmode",
                 "-file-line-error",
@@ -20,7 +20,7 @@
             ]
         },
         {
-            "name": "bibtex",
+            "name": "biber",
             "command": "podman",
             "args": [
                 "run",
@@ -30,7 +30,7 @@
                 "-w",
                 "/work",
                 "arch-latex:1.0",
-                "bibtex",
+                "/usr/bin/vendor_perl/biber",
                 "build/%DOCFILE%"
             ]
         },
@@ -45,12 +45,12 @@
     ],
     "latex-workshop.latex.recipes": [
         {
-            "name": "pdfLaTeX + BibTex + pdfLaTeX x2 + Copy Pdf",
+            "name": "XeLaTeX + Biber + XeLaTeX x2 + Copy Pdf",
             "tools": [
-                "pdflatex",
-                "bibtex",
-                "pdflatex",
-                "pdflatex",
+                "xelatex",
+                "biber",
+                "xelatex",
+                "xelatex",
                 "copy-pdf"
             ]
         }

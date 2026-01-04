@@ -1,8 +1,8 @@
 FROM docker.io/archlinux:latest
 
-LABEL description="A LaTeX Environment Based on Arch Linux and TeX Live"
+LABEL description="A Chinese LaTeX Environment Based on Arch Linux and TeX Live"
 
-# Dependencies
+Dependencies
 RUN pacman-key --init && \
     pacman-key --populate archlinux && \
     pacman -Syu --noconfirm && \
@@ -14,5 +14,9 @@ RUN pacman-key --init && \
         texlive-latexextra \
         texlive-latexrecommended \
         texlive-mathscience \
+        texlive-langchinese \
+        texlive-xetex \
+        noto-fonts-cjk \
+        biber \
         ghostscript && \
     pacman -Scc --noconfirm
